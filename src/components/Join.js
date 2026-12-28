@@ -43,7 +43,7 @@ function Join() {
       
     // 위 3가지의 유효성 검사 모두 통과시 백엔드에 넘기기
     try{
-      await axios.post('http://localhost:9070/register',{
+      await axios.post('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/register',{
         username:form.username,
         password:form.password
       });
