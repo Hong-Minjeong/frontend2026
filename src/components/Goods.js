@@ -60,7 +60,7 @@ function Goods() {
   //매개변수로 g_code값을 받는다.
   const deleteData = (g_code) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/${g_code}`)
+      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods/${g_code}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData(); //데이터 삭제가 이루어지면 목록을 다시 갱신
