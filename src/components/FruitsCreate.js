@@ -26,7 +26,7 @@ function FruitsCreate() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios.post(`http://localhost:9070/fruits`, form)
+    axios.post(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/fruits`, form)
       .then(() => {
         alert('상품 등록이 완료되었습니다.');
         refreshCounts();
