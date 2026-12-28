@@ -1,0 +1,153 @@
+.qna_back {
+  background: linear-gradient(20deg, #2338b2, #eff4ae);
+
+  h2 {
+    font-size: 14px;
+    color: #333;
+    text-align: right;
+    line-height: 20px;
+    padding: 2px 10px;
+  }
+}
+
+.qna_from {
+
+  .qna {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      font-size: 40px;
+      text-align: right;
+      display: inline-block;
+      word-break: keep-all;
+      width: 50%;
+      margin: 0 0 0 auto;
+      padding-right: 10px;
+    }
+
+    // 입력칸 줄 + agree 줄 공통
+    >div {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+
+      .left_form,
+      .right_form {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .left_form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      p {
+        display: flex;
+        margin: 0;
+        padding: 18px 15px;
+        background-color: rgba($color: #000000, $alpha: 0.3);
+        border-radius: 5px;
+
+        label {
+          width: 60px; //먼저 간격을 줘서 함
+          flex-shrink: 0;
+          color: #fff;
+          font-size: 14px;
+          font-weight: bold;
+          line-height: 20px;
+        }
+
+        input,
+        textarea {
+          flex: 1;
+          min-width: 0;
+          padding: 0;
+          border: none;
+          outline: none;
+          background-color: transparent;
+          color: #fff;
+          font-family: inherit;
+          font-size: 14px;
+          line-height: 20px;
+
+          &::placeholder {
+            color: rgba($color: #ffffff, $alpha: 0.6);
+          }
+        }
+
+        input {
+          height: 20px;
+        }
+
+        textarea {
+          height: 152px;
+          resize: none;
+        }
+
+      }
+    }
+
+    // 체크박스와 전송버튼
+    .agree {
+      align-items: center;
+
+      input {
+        margin: 0;
+      }
+
+      label {
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      button {
+        width: calc(50% - 5px);
+        flex-shrink: 0;
+        margin-left: auto;
+        padding: 18px 0;
+        border: none;
+        border-radius: 5px;
+        background-color: #333;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    }
+
+  }
+}
+
+.q_list {
+  td {
+    line-height: 30px;
+    white-space: nowrap;
+    /* 이름, 날짜도 한 줄로 */
+    &:nth-child(5){
+      text-align: left;
+      padding: 2px;
+    }
+  }
+
+  table {
+    margin-bottom: 10px;
+  }
+
+  .q_text {
+    display: inline-block;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+}
+
+.q_list .icon_new {
+  width: 15px;
+  transform: translateY(-3px);
+}
