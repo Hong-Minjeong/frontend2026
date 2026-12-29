@@ -32,7 +32,7 @@ function BookstoreCreate() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.post(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/book_store`, form)
+    axios.post(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/book_store`, form)
       .then(() => {
         alert('상품 등록이 완료되었습니다.');
         refreshCounts();
@@ -66,7 +66,7 @@ function BookstoreCreate() {
               <option value="대전">대전</option>
               <option value="대구">대구</option>
               <option value="부산">부산</option>
-              <option value="제주도">제주도</option>
+              <option value="제주도">제주</option>
             </select>
           </div>
           <div>

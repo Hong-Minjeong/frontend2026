@@ -6,16 +6,37 @@ import { AlterContext } from '../AlterContext';
 function Noodle() {
   const {setNoodleCount,refreshCounts}= useContext(AlterContext);
 
+  const [inputKeyword, setInputKeyword] = useState('');
+  const [keyword, setKeyword] = useState('');
   const [data,setData] = useState([]);
   const navigation = useNavigate();
 
+  const handleSearch = () => {
+    setKeyword(inputKeyword);
+  }
+
+  const handleReset = () => {
+    setInputKeyword('');
+    setKeyword('');
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  }
+
+  const filteredData = data.filter(item =>
+    String(item.name ?? '').toLowerCase().includes(keyword.toLowerCase())
+  );
+
   const loadData=()=>{
-    axios.get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/noodle')
+    axios.get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/noodle')
     .then(res=>{
       setData(res.data);
       setNoodleCount(res.data.length);
     })
-    .catch(err=>console.log(err));
+    .catch(err=>{console.log(err); alert('조회 실패')});
   }
 
   useEffect(()=>{
@@ -24,13 +45,13 @@ function Noodle() {
 
   const deleteData=(num)=>{
     if(window.confirm('정말 삭제하시겠습니까?')){
-      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/noodle/${num}`)
+      axios.delete(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/noodle/${num}`)
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');
         loadData();
           refreshCounts();
       })
-      .catch(err=>console.log(err))
+      .catch(err=>{console.log(err); alert('삭제 실패')})
     }
   }
 
@@ -68,7 +89,7 @@ function Noodle() {
           </tr>
         </thead>
         <tbody>
-            {data.map((item)=>(
+            {filteredData.map((item)=>(
               <tr key={item.num}>
                 <td>{item.num}</td>
                 <td>{item.name}</td>
@@ -87,6 +108,39 @@ function Noodle() {
 
           </tbody>
       </table>
+      {/* 검색 박스 */}
+      <div className='search_box'>
+        <input type="search"
+          placeholder='상품명 검색'
+          value={inputKeyword}
+          onChange={(e) => { setInputKeyword(e.target.value) }}
+          onKeyDown={handleKeyDown}
+          style={{
+            width: '250px',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+          }}
+        />
+        <button style={{
+          marginLeft: '10px',
+          padding: '8px 15px',
+          border: '1px solid #ccc',
+          borderRadius: '4px',
+          backgroundColor: '#4caf50',
+          color: '#fff',
+          cursor: 'pointer'
+        }} onClick={handleSearch}>검색</button>
+        <button type='button' style={{
+          marginLeft: '6px',
+          padding: '8px 15px',
+          border: '1px solid #ccc',
+          borderRadius: '4px',
+          backgroundColor: '#666',
+          color: '#fff',
+          cursor: 'pointer'
+        }} onClick={handleReset}>초기화</button>
+      </div>
       <button className='btn create' onClick={()=>navigation('/noodlecreate')}>상품 등록</button>
     </section>
   )

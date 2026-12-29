@@ -27,6 +27,13 @@ function Goods() {
     setCurrentPage(1); //첫페이지부터 검색 가능하게
   }
 
+  // 검색 초기화
+  const handleReset = () => {
+    setInputKeyword('');
+    setKeyword('');
+    setCurrentPage(1);
+  }
+
   // 검색어가 포함된 데이터만 필터링하기
   const filteredData = data.filter(item => item.g_name.toLowerCase().includes(keyword.toLowerCase()));
 
@@ -43,13 +50,13 @@ function Goods() {
 
   // 1. 상품 리스트 조회하기(출력)
   const loadData = () => {
-    axios.get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods')
+    axios.get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods')
       .then(res => {
         setData(res.data);
         setGoodsCount(res.data.length); //개수를 먼저 구해야 출력 가능
         console.log(res.data);
       })
-      .catch(err => console.log(err));
+      .catch(err => {console.log(err); alert('조회 실패')});
   }
 
   useEffect(() => {
@@ -60,13 +67,13 @@ function Goods() {
   //매개변수로 g_code값을 받는다.
   const deleteData = (g_code) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods/${g_code}`)
+      axios.delete(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods/${g_code}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData(); //데이터 삭제가 이루어지면 목록을 다시 갱신
           refreshCounts();
         })
-        .catch(err => console.log(err))
+        .catch(err => {console.log(err); alert('삭제 실패')})
     }
   }
 
@@ -84,10 +91,10 @@ function Goods() {
   const currentItems = filteredData.slice(indexOfFirst, indexOfLast);
   const totalpage = Math.ceil(filteredData.length / itemPerPage);
 
-  let startPage = Math.max(1, currentpage - 2);
-  let lastPage = Math.min(totalpage, startPage + 4);
+  let lastPage = Math.min(totalpage, Math.max(5, currentpage + 2));
+  let startPage = Math.max(1, lastPage - 4);
 
-  const pageNumbers = Array.from({ length: lastPage - startPage + 1 }, (_, i) => startPage + i);
+  const pageNumbers = Array.from({ length: Math.max(0, lastPage - startPage + 1) }, (_, i) => startPage + i);
 
   return (
     <section className='sectionW'>
@@ -135,13 +142,15 @@ function Goods() {
       </table>
 
       <div className='pagenationWrap'>
-        {currentpage > 1 ? <button onClick={() => setCurrentPage(currentpage - 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>이전</button> :
-          <button className='pagenationBtn'>이전</button>}
+        <button
+          disabled={currentpage <= 1}
+          onClick={() => setCurrentPage(currentpage - 1)}
+          className='pagenationBtn'
+          style={currentpage > 1 ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >이전</button>
         {pageNumbers.map(number => (
           <button key={number}
+            aria-current={currentpage === number ? 'page' : undefined}
             onClick={() => setCurrentPage(number)}
             style={{
               marginRight: '5px',
@@ -149,15 +158,18 @@ function Goods() {
               color: currentpage === number ? "#fff" : '#000',
               padding: '5px 10px',
               border: '1px solid #ccc',
-              borderRadius: '4px'
+              borderRadius: '4px',
+              cursor: 'pointer'
             }}
           >{number}</button>
         ))}
 
-        {currentpage < totalpage ? (<button onClick={() => setCurrentPage(currentpage + 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>다음</button>) : <button className='pagenationBtn' >다음</button>}
+        <button
+          disabled={currentpage >= totalpage}
+          onClick={() => setCurrentPage(currentpage + 1)}
+          className='pagenationBtn'
+          style={currentpage < totalpage ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >다음</button>
       </div>
 
       {/* 검색 박스 */}
@@ -183,6 +195,15 @@ function Goods() {
           color: '#fff',
           cursor: 'pointer'
         }} onClick={handleSearch}>검색</button>
+        <button type='button' style={{
+          marginLeft: '6px',
+          padding: '8px 15px',
+          border: '1px solid #ccc',
+          borderRadius: '4px',
+          backgroundColor: '#666',
+          color: '#fff',
+          cursor: 'pointer'
+        }} onClick={handleReset}>초기화</button>
       </div>
 
       <div>

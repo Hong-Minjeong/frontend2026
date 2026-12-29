@@ -1,19 +1,36 @@
-import React, { useEffect, useState } from 'react'
-import { Navigate, Link, useNavigate } from 'react-router'
-import axios from 'axios'
+import React from 'react'
+import { Link, useNavigate } from 'react-router'
+
+function isTokenValid(token) {
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return typeof payload.exp === 'number' && payload.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}
 
 function Main() {
-  const username = localStorage.getItem('username');
+  const token = localStorage.getItem('token');
+  const storedUsername = localStorage.getItem('username');
+  const valid = isTokenValid(token);
   const navigate = useNavigate();
 
-  const handleLogout = (e) => {
+  if (!valid && (token || storedUsername)) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+  }
+  const username = valid ? storedUsername : null;
+
+  const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('username');
     navigate('/login');
   }
 
   return (
-    <main>
+    <section>
       <div>
         {username ? (
           <p>
@@ -76,7 +93,7 @@ function Main() {
         <dd></dd>
         <dd></dd>
       </dl>
-    </main>
+    </section>
   )
 }
 

@@ -40,7 +40,7 @@ app.listen(port, () => {
 //   res.json('Excused from Backend!1231212');
 // })
 
-// 방법2 주소창에 http://localhost:9070/goods
+// 방법2 주소창에 https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods
 //sql 쿼리문을 작성하여 데이터를 조회한 후 위 주소로 데이터 출력 확인
 app.get('/goods', (req, res) => {
   connection.query("SELECT * FROM goods", (err, results) => {

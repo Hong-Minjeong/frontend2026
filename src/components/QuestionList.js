@@ -30,7 +30,7 @@ const filteredData = data.filter(item =>
   }
   // 문의하기 db에 등록된 글 조회하여 가져오기
   const loadData = () => {
-    axios.get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/api/question')
+    axios.get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/api/question')
       .then(res => {setData(res.data); setQuestionCount(res.data.length)})
       .catch(err => console.log(err))
   }
@@ -56,10 +56,10 @@ const filteredData = data.filter(item =>
 
 const currentItems = filteredData.slice(indexOfFirst, indexOfLast);
 const totalpage = Math.ceil(filteredData.length / itemPerPage);
-  let startPage = Math.max(1, currentpage - 2);
-  let lastPage = Math.min(totalpage, startPage + 4);
+  let lastPage = Math.min(totalpage, Math.max(5, currentpage + 2));
+  let startPage = Math.max(1, lastPage - 4);
 
-  const pageNumbers = Array.from({ length: lastPage - startPage + 1 }, (_, i) => startPage + i);
+  const pageNumbers = Array.from({ length: Math.max(0, lastPage - startPage + 1) }, (_, i) => startPage + i);
 
   // 글자 수가 max보다 길면 잘라서 ... 붙이기
   const cutText = (text, max = 20) => {
@@ -102,15 +102,16 @@ const totalpage = Math.ceil(filteredData.length / itemPerPage);
 
 
       <div className='pagination' style={{ textAlign: 'center', width: "760px" }}>
-
-        {currentpage > 1 ? <button onClick={() => setCurrentPage(currentpage - 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>이전</button> :
-          <button className='pagenationBtn'>이전</button>}
+        <button
+          disabled={currentpage <= 1}
+          onClick={() => setCurrentPage(currentpage - 1)}
+          className='pagenationBtn'
+          style={currentpage > 1 ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >이전</button>
 
         {pageNumbers.map(number => (
           <button key={number}
+            aria-current={currentpage === number ? 'page' : undefined}
             onClick={() => setCurrentPage(number)}
             style={{
               marginRight: '5px',
@@ -118,14 +119,17 @@ const totalpage = Math.ceil(filteredData.length / itemPerPage);
               color: currentpage === number ? "#fff" : '#000',
               padding: '5px 10px',
               border: '1px solid #ccc',
-              borderRadius: '4px'
+              borderRadius: '4px',
+              cursor: 'pointer'
             }}>{number}</button>
         ))}
 
-        {currentpage < totalpage ? (<button onClick={() => setCurrentPage(currentpage + 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>다음</button>) : <button className='pagenationBtn' >다음</button>}
+        <button
+          disabled={currentpage >= totalpage}
+          onClick={() => setCurrentPage(currentpage + 1)}
+          className='pagenationBtn'
+          style={currentpage < totalpage ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >다음</button>
       </div>
 
       {/* 검색 박스 */}

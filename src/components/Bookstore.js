@@ -17,6 +17,12 @@ function Bookstore() {
     setCurrentPage(1);
   }
 
+  const handleReset = () => {
+    setInputKeyword('');
+    setKeyword('');
+    setCurrentPage(1);
+  }
+
   const filteredData = data.filter(item => item.NAME.toLowerCase().includes(keyword.toLowerCase()));
 
   const handleKeyDown = (e) => {
@@ -31,12 +37,12 @@ function Bookstore() {
 
   const loadData = () => {
     axios
-      .get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/book_store')
+      .get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/book_store')
       .then(res => {
         setData(res.data);
         setBookStoreCount(res.data.length);
       })
-      .catch(err => console.log(err));
+      .catch(err => {console.log(err); alert('조회 실패')});
   }
   useEffect(() => {
     loadData();
@@ -44,13 +50,13 @@ function Bookstore() {
 
   const deleteData = (CODE) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/book_store/${CODE}`)
+      axios.delete(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/book_store/${CODE}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData();
           refreshCounts();
         })
-        .catch(err => console.log(err))
+        .catch(err => {console.log(err); alert('삭제 실패')})
     }
   }
 
@@ -66,10 +72,10 @@ function Bookstore() {
   const currentItems = filteredData.slice(indexOfFirst, indexOfLast);
   const totalpage = Math.ceil(filteredData.length / itemPerPage);
 
-  let startPage = Math.max(1, currentpage - 2);
-  let lastPage = Math.min(totalpage, startPage + 4);
+  let lastPage = Math.min(totalpage, Math.max(5, currentpage + 2));
+  let startPage = Math.max(1, lastPage - 4);
 
-  const pageNumbers = Array.from({ length: lastPage - startPage + 1 }, (_, i) => startPage + i);
+  const pageNumbers = Array.from({ length: Math.max(0, lastPage - startPage + 1) }, (_, i) => startPage + i);
 
 
   return (
@@ -130,13 +136,15 @@ function Bookstore() {
         </tbody>
       </table>
       <div className='pagenationWrap'>
-        {currentpage > 1 ? <button onClick={() => setCurrentPage(currentpage - 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>이전</button> :
-          <button className='pagenationBtn'>이전</button>}
+        <button
+          disabled={currentpage <= 1}
+          onClick={() => setCurrentPage(currentpage - 1)}
+          className='pagenationBtn'
+          style={currentpage > 1 ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >이전</button>
         {pageNumbers.map(number => (
           <button key={number}
+            aria-current={currentpage === number ? 'page' : undefined}
             onClick={() => setCurrentPage(number)}
             style={{
               marginRight: '5px',
@@ -144,21 +152,24 @@ function Bookstore() {
               color: currentpage === number ? "#fff" : '#000',
               padding: '5px 10px',
               border: '1px solid #ccc',
-              borderRadius: '4px'
+              borderRadius: '4px',
+              cursor: 'pointer'
             }}
           >{number}</button>
         ))}
 
-        {currentpage < totalpage ? (<button onClick={() => setCurrentPage(currentpage + 1)} className='pagenationBtn' style={{
-          backgroundColor: '#4caf50',
-          color: '#fff'
-        }}>다음</button>) : <button className='pagenationBtn' >다음</button>}
+        <button
+          disabled={currentpage >= totalpage}
+          onClick={() => setCurrentPage(currentpage + 1)}
+          className='pagenationBtn'
+          style={currentpage < totalpage ? { backgroundColor: '#4caf50', color: '#fff', cursor: 'pointer' } : { cursor: 'not-allowed', opacity: 0.6 }}
+        >다음</button>
       </div>
 
       {/* 검색 박스 */}
       <div className='search_box'>
         <input type="search"
-          placeholder='상품명 검색'
+          placeholder='서점명 검색'
           value={inputKeyword}
           onChange={(e) => { setInputKeyword(e.target.value) }}
           onKeyDown={handleKeyDown}
@@ -178,6 +189,15 @@ function Bookstore() {
           color: '#fff',
           cursor: 'pointer'
         }} onClick={handleSearch}>검색</button>
+        <button type='button' style={{
+          marginLeft: '6px',
+          padding: '8px 15px',
+          border: '1px solid #ccc',
+          borderRadius: '4px',
+          backgroundColor: '#666',
+          color: '#fff',
+          cursor: 'pointer'
+        }} onClick={handleReset}>초기화</button>
       </div>
 
       <div className='table_bottom'>

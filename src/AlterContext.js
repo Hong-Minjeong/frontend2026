@@ -1,5 +1,5 @@
-import axios from 'axios';
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useEffect, useState } from 'react';
+import api from './api';
 
 // 콘텍스트 생성 - 공유할 데이터 공간(컨텍스트)을 생성합니다.
 export const AlterContext = createContext();
@@ -14,27 +14,26 @@ function AlterProvider({ children }) {
   const [join2Count, setJoin2Count] = useState(0);
   const [join1Count, setJoin1Count] = useState(0);
 
-  const getCount = (dbName, setFunction) => {
-    axios.get(`http://localhost:9070/${dbName}`)
-      .then(res => setFunction(res.data.length))
+  // 전체 개수를 한 번에 다시 불러오는 함수 (/counts 전용 API 사용)
+  const refreshCounts = useCallback(() => {
+    api.get('/counts')
+      .then(res => {
+        const { goods, book_store, fruits, noodle, question, users, users2 } = res.data;
+        setGoodsCount(goods);
+        setBookStoreCount(book_store);
+        setFruitsCount(fruits);
+        setNoodleCount(noodle);
+        setQuestionCount(question);
+        setJoin1Count(users);
+        setJoin2Count(users2);
+      })
       .catch(err => console.log('상품개수 조회 실패: ', err));
-  };
-
-  // 전체 개수를 다시 불러오는 함수
-  const refreshCounts = () => {
-    getCount('goods', setGoodsCount);
-    getCount('book_store', setBookStoreCount);
-    getCount('fruits', setFruitsCount);
-    getCount('noodle', setNoodleCount);
-    getCount('api/question', setQuestionCount);
-    getCount('users', setJoin1Count);
-    getCount('users2', setJoin2Count);
-  };
+  }, []);
 
   // 처음 화면이 열릴 때 한 번 실행
   useEffect(() => {
     refreshCounts();
-  }, []);
+  }, [refreshCounts]);
 
   return (
     <AlterContext.Provider value={{

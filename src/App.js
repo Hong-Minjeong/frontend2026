@@ -25,21 +25,7 @@ import AlterProvider, { AlterContext } from './AlterContext.js';
 
 // 자식 콤포넌트
 function AppContent() {
-  const { goodsCount, fruitsCount, bookstoreCount, noodleCount,questionCount,join1Count, join2Count  } = React.useContext(AlterContext);
-
-  const badgeStyle = {
-    display: 'inline-block',
-    marginLeft: 6,
-    background: '#ff0000',
-    color: '#ffffff',
-    borderRadius: '50%',
-    width: '22px',
-    height: '22px',
-    fontSize: '14px',
-    textAlign: 'center',
-    lineHeight: '22px',
-    fontWeight: 'bold'
-  }
+  const { goodsCount, fruitsCount, bookstoreCount, noodleCount, questionCount, join1Count, join2Count } = React.useContext(AlterContext);
 
   return (
     <>
@@ -51,29 +37,29 @@ function AppContent() {
               <li><Link to='/'>Main</Link></li>
               <li>
                 <Link to='/goods'>
-                  Goods{goodsCount > 0 && (<span style={badgeStyle}>{goodsCount}</span>)}
+                  Goods{goodsCount > 0 && (<span className='nav_badge' aria-label={`총 ${goodsCount}건`}>{goodsCount}</span>)}
                 </Link>
               </li>
               <li>
                 <Link to='/bookstore'>
-                  Bookstore{bookstoreCount > 0 && (<span style={badgeStyle}>{bookstoreCount}</span>)}
+                  Bookstore{bookstoreCount > 0 && (<span className='nav_badge' aria-label={`총 ${bookstoreCount}건`}>{bookstoreCount}</span>)}
                 </Link>
               </li>
               <li>
                 <Link to='/fruits'>
-                  Fruits{fruitsCount > 0 && (<span style={badgeStyle}>{fruitsCount}</span>)}
+                  Fruits{fruitsCount > 0 && (<span className='nav_badge' aria-label={`총 ${fruitsCount}건`}>{fruitsCount}</span>)}
                 </Link>
               </li>
               <li>
                 <Link to='/noodle'>
-                  Noodle{noodleCount > 0 && (<span style={badgeStyle}>{noodleCount}</span>)}
+                  Noodle{noodleCount > 0 && (<span className='nav_badge' aria-label={`총 ${noodleCount}건`}>{noodleCount}</span>)}
                 </Link>
               </li>
-              <li><Link to='/login'>로그인 회원가입{join1Count > 0 && (<span style={badgeStyle}>{join1Count}</span>)}</Link></li>
-              <li><Link to='/login2'>로그인2 회원가입{join2Count > 0 && (<span style={badgeStyle}>{join2Count}</span>)}</Link></li>
+              <li><Link to='/login'>로그인 회원가입{join1Count > 0 && (<span className='nav_badge' aria-label={`총 ${join1Count}명`}>{join1Count}</span>)}</Link></li>
+              <li><Link to='/login2'>로그인2 회원가입{join2Count > 0 && (<span className='nav_badge' aria-label={`총 ${join2Count}명`}>{join2Count}</span>)}</Link></li>
               <li>
                 <Link to='/api/question'>
-                  문의하기{questionCount > 0 && (<span style={badgeStyle}>{questionCount}</span>)}
+                  문의하기{questionCount > 0 && (<span className='nav_badge' aria-label={`총 ${questionCount}건`}>{questionCount}</span>)}
                 </Link>
               </li>
             </ul>
@@ -99,6 +85,13 @@ function AppContent() {
             <Route path='/register' element={<Join />}></Route>
             <Route path='/register2' element={<Join2 />}></Route>
             <Route path='/api/question' element={<Question />}></Route>
+            <Route path='*' element={
+              <section>
+                <h2>페이지를 찾을 수 없습니다.</h2>
+                <p>요청하신 경로가 존재하지 않거나 아직 준비 중입니다.</p>
+                <p><Link to='/'>메인으로 이동</Link></p>
+              </section>
+            }></Route>
           </Routes>
         </main>
         <footer>

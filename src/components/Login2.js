@@ -23,7 +23,7 @@ function Login2() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/login2', form);
+      const res = await axios.post('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/login2', form);
 
       // 사용자 인증이 끝나면 토큰
       localStorage.setItem('token', res.data.token);
@@ -49,11 +49,11 @@ function Login2() {
       <form name='' className='login_container' onSubmit={handleSubmit}>
         <p>
           <label htmlFor="username" className='blind'>아이디: </label>
-          <input type="text" name="username" id="username" placeholder='아이디' className='logform_input' onChange={handleChange} value={form.username} />
+          <input type="text" name="username" id="username" placeholder='아이디' className='logform_input' onChange={handleChange} value={form.username} required/>
         </p>
         <p>
           <label htmlFor="password" className='blind'>패스워드: </label>
-          <input type="password" name="password" id="password" placeholder='비밀번호' className='logform_input' onChange={handleChange} value={form.password} />
+          <input type="password" name="password" id="password" placeholder='비밀번호' className='logform_input' onChange={handleChange} value={form.password} required/>
         </p>
         <p>
           <input type="submit" value={'로그인'} className='btn login_btn' />

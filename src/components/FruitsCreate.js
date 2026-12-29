@@ -26,7 +26,7 @@ function FruitsCreate() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios.post(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/fruits`, form)
+    axios.post(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/fruits`, form)
       .then(() => {
         alert('상품 등록이 완료되었습니다.');
         refreshCounts();
@@ -40,19 +40,19 @@ function FruitsCreate() {
       <h2>Fruits DB입력을 위한 페이지</h2>
       <form name='과일추가' onSubmit={handleSubmit}>
         <div>
-          <label for="name">이름 : </label>
+          <label htmlFor="name">이름 : </label>
           <input type="text" name='name' id='name' value={form.name} onChange={handleChange} required />
         </div>
         <div>
-          <label for="price">가격 : </label>
+          <label htmlFor="price">가격 : </label>
           <input type="number" name='price' id='price' value={form.price} onChange={handleChange} required />
         </div>
         <div>
-          <label for="color">색상 : </label>
+          <label htmlFor="color">색상 : </label>
           <input type="text" name='color' id='color' value={form.color} onChange={handleChange} required />
         </div>
         <div>
-          <label for="country">지역 : </label>
+          <label htmlFor="country">지역 : </label>
           <input type="text" name='country' id='country' value={form.country} onChange={handleChange} required />
         </div>
         <div>
