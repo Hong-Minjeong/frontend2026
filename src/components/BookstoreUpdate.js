@@ -18,7 +18,7 @@ function BookstoreUpdate() {
   const navigate = useNavigate();
 
   useEffect(()=>{
-    axios.get(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/bookstore/${CODE}`)
+    axios.get(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/bookstore/${CODE}`)
     .then(
       res => {
         console.log('서버 응답 값',res.data);
@@ -40,7 +40,7 @@ function BookstoreUpdate() {
   const handleSubmit=(e)=>{
     e.preventDefault();
 
-    axios.put(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/bookstore/${CODE}`,{NAME:form.NAME, AREA1:form.AREA1, AREA2:form.AREA2,AREA3:form.AREA3, BOOK_CNT:form.BOOK_CNT, OWNER_NM:form.OWNER_NM,TEL_NUM:form.TEL_NUM})
+    axios.put(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/bookstore/${CODE}`,{NAME:form.NAME, AREA1:form.AREA1, AREA2:form.AREA2,AREA3:form.AREA3, BOOK_CNT:form.BOOK_CNT, OWNER_NM:form.OWNER_NM,TEL_NUM:form.TEL_NUM})
     .then(()=>{
       alert('상품 수정이 완료되었습니다.');
       navigate('/bookstore');

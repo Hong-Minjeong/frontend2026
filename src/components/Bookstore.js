@@ -37,7 +37,7 @@ function Bookstore() {
 
   const loadData = () => {
     axios
-      .get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/book_store')
+      .get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/book_store')
       .then(res => {
         setData(res.data);
         setBookStoreCount(res.data.length);
@@ -50,7 +50,7 @@ function Bookstore() {
 
   const deleteData = (CODE) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/book_store/${CODE}`)
+      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/book_store/${CODE}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData();

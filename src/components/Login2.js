@@ -23,7 +23,7 @@ function Login2() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/login2', form);
+      const res = await axios.post('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/login2', form);
 
       // 사용자 인증이 끝나면 토큰
       localStorage.setItem('token', res.data.token);

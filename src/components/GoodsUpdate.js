@@ -17,7 +17,7 @@ function GoodsUpdate() {
 
   // 사용자가 선택한 데이터를 백엔드에서 가져와 입력
   useEffect(() => {
-    axios.get(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods/${g_code}`)
+    axios.get(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods/${g_code}`)
       .then(
         res => {
           console.log('서버 응답 값 : ', res.data);
@@ -45,7 +45,7 @@ function GoodsUpdate() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.put(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods/${g_code}`,{g_name:form.g_name, g_cost:form.g_cost})
+    axios.put(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods/${g_code}`,{g_name:form.g_name, g_cost:form.g_cost})
     .then(()=>{
       alert('상품 수정이 완료되었습니다.');
       navigate('/goods');

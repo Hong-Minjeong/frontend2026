@@ -20,7 +20,7 @@ function Login() {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/login', {username: form.username,
+      const res = await axios.post('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/login', {username: form.username,
         password: form.password});
 
       // 사용자 인증

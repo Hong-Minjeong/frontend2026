@@ -50,7 +50,7 @@ function Goods() {
 
   // 1. 상품 리스트 조회하기(출력)
   const loadData = () => {
-    axios.get('https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods')
+    axios.get('https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods')
       .then(res => {
         setData(res.data);
         setGoodsCount(res.data.length); //개수를 먼저 구해야 출력 가능
@@ -67,7 +67,7 @@ function Goods() {
   //매개변수로 g_code값을 받는다.
   const deleteData = (g_code) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/goods/${g_code}`)
+      axios.delete(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/goods/${g_code}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData(); //데이터 삭제가 이루어지면 목록을 다시 갱신

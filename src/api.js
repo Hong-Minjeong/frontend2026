@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app',
+  baseURL: process.env.REACT_APP_API_URL || 'https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app',
 });
 
 api.interceptors.request.use((config) => {

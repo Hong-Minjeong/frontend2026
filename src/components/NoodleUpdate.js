@@ -15,7 +15,7 @@ function NoodleUpdate() {
   const navigate = useNavigate();
 
   useEffect(()=>{
-    axios.get(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/noodle/${num}`)
+    axios.get(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/noodle/${num}`)
     .then(res=>{
         console.log('서버 응답 값',res.data);
         setForm(res.data);
@@ -34,7 +34,7 @@ function NoodleUpdate() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.put(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/noodle/${num}`,{name:form.name, company:form.company,kind:form.kind,price:form.price,e_date:form.e_date} )
+    axios.put(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/noodle/${num}`,{name:form.name, company:form.company,kind:form.kind,price:form.price,e_date:form.e_date} )
       .then(() => {
         alert('상품 수정이 완료되었습니다.');
         navigate('/noodle');

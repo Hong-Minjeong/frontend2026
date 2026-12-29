@@ -35,7 +35,7 @@ function Question() {
     }
 
     // 백엔드 서버에 데이터 입력요청 처리(비동기)
-    axios.post(`https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/api/question`, formData)
+    axios.post(`https://port-0-backend2026-my6r123ff69aa46b.sel3.cloudtype.app/api/question`, formData)
       .then(() => {
         alert('문의사항이 접수되었습니다.');
         setFormData({
